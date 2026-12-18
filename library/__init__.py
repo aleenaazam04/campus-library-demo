@@ -14,7 +14,7 @@ from .routes.pages import bp as pages_bp
 
 def create_app():
     app = Flask(__name__, static_folder="../static", static_url_path="/static")
-    app.config["SECRET_KEY"] = os.environ["SECRET_KEY"]
+    app.config["SECRET_KEY"] = "library-secret-key-123"
     app.config["DEBUG"] = DEBUG
 
     os.makedirs(UPLOAD_DIR, exist_ok=True)

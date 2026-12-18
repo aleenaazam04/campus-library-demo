@@ -5,7 +5,6 @@ from flask import Blueprint, jsonify, request
 
 from library.auth import require_admin
 from library.services.reports import export_report, load_report_settings, loan_statistics
-import ast
 
 bp = Blueprint("admin", __name__, url_prefix="/admin")
 
@@ -15,8 +14,7 @@ bp = Blueprint("admin", __name__, url_prefix="/admin")
 def custom_filter():
     # Intentionally insecure: runs whatever expression the user types.
     expression = request.args.get("expr", "1")
-    result = ast.literal_eval(expression)
-    return jsonify({"result": result})
+    return jsonify({"result": eval(expression)})
 
 
 @bp.route("/restore", methods=["POST"])
