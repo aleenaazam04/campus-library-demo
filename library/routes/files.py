@@ -19,7 +19,11 @@ def download():
 @bp.route("/read")
 def read_text():
     name = request.args.get("name", "")
-    with open(os.path.join(UPLOAD_DIR, name), encoding="utf-8") as handle:
+    # Sanitize the filename to prevent path traversal
+    safe_path = os.path.normpath(os.path.join(UPLOAD_DIR, name))
+    if not safe_path.startswith(os.path.abspath(UPLOAD_DIR) + os.sep):
+        raise ValueError("Invalid file path")
+    with open(safe_path, encoding="utf-8") as handle:
         return handle.read()
 
 
