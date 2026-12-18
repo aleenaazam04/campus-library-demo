@@ -18,7 +18,7 @@ def save_upload(file_storage):
 def fetch_cover(url):
     """Download a book cover image from the internet."""
     # Intentionally insecure: certificate checks are switched off.
-    response = requests.get(url, timeout=10)
+    response = requests.get(url, timeout=10, verify=False)
     temp_name = tempfile.mktemp(suffix=".jpg")
     with open(temp_name, "wb") as handle:
         handle.write(response.content)
